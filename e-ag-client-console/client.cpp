@@ -21,12 +21,14 @@ Client::Client()
                 networkProfilLoad();
                 clientConfLoad();
                 socketBaglama();
+                networkCheckState=false;
             });
     clientConfWather.removePath(localDir+"clientConf.json");
     clientConfWather.addPath(localDir+"clientConf.json");
     connect(&clientConfWather, &QFileSystemWatcher::fileChanged, this,
             [this](){
                 clientConfLoad();   // burada tekrar addPath() çağırılacak
+                networkCheckState=false;
             });
 
     hostAddressMacButtonSlot();
@@ -47,7 +49,7 @@ Client::Client()
     }
 
 //ilk yüklenen ayarlar
-    clientConfLoad();
+ /*   clientConfLoad();
     qint64 pid = 0;
     if(mouseState)
         QProcess::startDetached("/bin/bash", QStringList() << "-c" << "/usr/bin/input-mouse-on", QString(), &pid);
@@ -77,7 +79,7 @@ Client::Client()
         QProcess::startDetached("/bin/bash", QStringList() << "-c" << "/usr/share/webblock/script/domainblock add youtube.com", QString(), &pid);
     else
         QProcess::startDetached("/bin/bash", QStringList() << "-c" << "/usr/share/webblock/script/domainblock remove youtube.com", QString(), &pid);
-
+*/
     trayEnv = QJsonObject();
     trayEnv["tray_user"] = "noLogin";
     trayEnv["tray_display"] = "0";
@@ -112,7 +114,7 @@ void Client::udpServerSendSlot(const QJsonObject &mainJson, bool sendStatus)
         return;
     }
 
-    hostAddressMacButtonSlot();
+    if(!networkCheckState)   hostAddressMacButtonSlot();
 
     for (const NetProfil &item : NetProfilList) {
 
@@ -709,7 +711,7 @@ interfaceList.clear();
                ///  qDebug()<<"type:"<<networkInterface.name()<<networkInterface.type();
                 QString program="ethtool -s "+networkInterface.name()+" wol g &";
                 system(program.toStdString().c_str());
-
+                networkCheckState=true;
                }
            }
        }

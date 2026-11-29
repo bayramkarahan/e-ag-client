@@ -45,12 +45,12 @@ int main(int argc, char *argv[])
             rootPath=item.rootPath;
         }
 
-    SCDImgServer srv(0,ftpPort,rootPath);
+   SCDImgServer srv(0,ftpPort,rootPath);
 
     if (srv.start())
     {
         return a.exec();
-    }
+   }
 
     return 0;
 }

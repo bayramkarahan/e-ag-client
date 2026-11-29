@@ -122,6 +122,7 @@ private:
     QFileSystemWatcher networkProfilWather;
     QString consoleVersion;
     QSysInfo sysinfo;
+    bool networkCheckState=false;
 };
 
 #endif // CLIENT_H
